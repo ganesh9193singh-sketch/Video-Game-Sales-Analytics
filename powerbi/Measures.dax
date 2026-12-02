@@ -1,0 +1,50 @@
+-- Add these measures to the VideoGames table (Modeling > New measure).
+
+Total Sales (M) = SUM(VideoGames[total_sales])
+
+Game Entries = COUNTROWS(VideoGames)
+
+Unique Game Titles = DISTINCTCOUNT(VideoGames[title])
+
+Console Count = DISTINCTCOUNT(VideoGames[console])
+
+Genre Count = DISTINCTCOUNT(VideoGames[genre])
+
+Publisher Count = DISTINCTCOUNT(VideoGames[publisher])
+
+Average Critic Score = AVERAGE(VideoGames[critic_score])
+
+North America Sales (M) = SUM(VideoGames[na_sales])
+
+Japan Sales (M) = SUM(VideoGames[jp_sales])
+
+PAL Sales (M) = SUM(VideoGames[pal_sales])
+
+Other Region Sales (M) = SUM(VideoGames[other_sales])
+
+Regional Sales Total (M) =
+    [North America Sales (M)]
+    + [Japan Sales (M)]
+    + [PAL Sales (M)]
+    + [Other Region Sales (M)]
+
+North America Share =
+    DIVIDE([North America Sales (M)], [Regional Sales Total (M)])
+
+Japan Share =
+    DIVIDE([Japan Sales (M)], [Regional Sales Total (M)])
+
+PAL Share =
+    DIVIDE([PAL Sales (M)], [Regional Sales Total (M)])
+
+Other Region Share =
+    DIVIDE([Other Region Sales (M)], [Regional Sales Total (M)])
+
+Sales Through 2018 (M) =
+    CALCULATE(
+        [Total Sales (M)],
+        KEEPFILTERS(VideoGames[release_year] <= 2018)
+    )
+
+-- If your Power BI table has a different name, replace VideoGames
+-- consistently in every measure.
