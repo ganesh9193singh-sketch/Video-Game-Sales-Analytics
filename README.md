@@ -46,7 +46,6 @@ Video-Game-Sales-Analytics/
 │   └── Video_Game_Sales_Capstone_MERGED.ipynb
 │
 ├── powerbi/
-│   ├── Video Game Sales Analysis - By Ganesh Singh.pbix
 │   ├── Build_Guide.md
 │   ├── Measures.dax
 │   └── VideoGame_Dark_Blue_Theme.json
@@ -60,10 +59,8 @@ Video-Game-Sales-Analytics/
 - [Main analysis notebook](notebooks/Video_Game_Sales_Capstone_MERGED.ipynb)
 - [Cleaned dashboard dataset](data/cleaned_video_game_sales.csv)
 - [Original raw dataset](data/raw/vgchartz-2024.csv)
-- [Power BI report](powerbi/Video%20Game%20Sales%20Analysis%20-%20By%20Ganesh%20Singh.pbix)
 - [Power BI build guide](powerbi/Build_Guide.md)
 - [DAX measures](powerbi/Measures.dax)
-- [Dark-blue Power BI theme](powerbi/VideoGame_Dark_Blue_Theme.json)
 - [Dataset data dictionary](docs/DATA_DICTIONARY.md)
 
 ## Tools and technologies
@@ -120,7 +117,7 @@ Suggested report content:
 - Top-selling game titles.
 - Slicers for genre, console, and release year.
 
-The supplied PBIX is included as a project file. Please open it in Power BI Desktop and refresh/check the visuals on your computer before treating it as a verified final report; this repository update does not certify that the PBIX has been tested in Desktop.
+The previously uploaded PBIX report and theme file have been removed so the repository contains the source data, notebook, DAX measures, and build instructions rather than an older report/theme. Create or save the current report in Power BI Desktop after following the build guide, then add the verified PBIX to this folder only when it is ready.
 
 ## Run the Python notebook
 
