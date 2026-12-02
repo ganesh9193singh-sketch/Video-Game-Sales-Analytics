@@ -55,6 +55,17 @@ Video-Game-Sales-Analytics/
     └── DATA_DICTIONARY.md
 ```
 
+## Quick links
+
+- [Main analysis notebook](notebooks/Video_Game_Sales_Capstone_MERGED.ipynb)
+- [Cleaned dashboard dataset](data/cleaned_video_game_sales.csv)
+- [Original raw dataset](data/raw/vgchartz-2024.csv)
+- [Power BI report](powerbi/Video%20Game%20Sales%20Analysis%20-%20By%20Ganesh%20Singh.pbix)
+- [Power BI build guide](powerbi/Build_Guide.md)
+- [DAX measures](powerbi/Measures.dax)
+- [Dark-blue Power BI theme](powerbi/VideoGame_Dark_Blue_Theme.json)
+- [Dataset data dictionary](docs/DATA_DICTIONARY.md)
+
 ## Tools and technologies
 
 - **Python:** analysis and data preparation.
