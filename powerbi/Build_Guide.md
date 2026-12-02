@@ -9,14 +9,14 @@ Raw catalogue: 64,016 rows and 14 columns.
 Sales analysis table: 17,570 rows and 13 columns.
 Sales units: millions of copies sold (not revenue).
 
-The Python notebook performs the documented preparation. Use the cleaned CSV for the report. Do not replace blank critic scores or regional sales with zero.
+The Python notebook prepares the dashboard dataset. Use the cleaned CSV for the report. Keep blank critic scores and regional sales blank; do not replace unknown values with zero.
 
 1. IMPORT THE CLEANED DATA
 --------------------------
 1. Open Power BI Desktop.
 2. Select Home > Get data > Text/CSV.
-3. Choose data/cleaned_video_game_sales.csv.
-4. Select Transform Data to inspect the preview.
+3. Select data/cleaned_video_game_sales.csv.
+4. Choose Transform Data to inspect the preview.
 5. Check data types:
    - title, console, genre, publisher, developer: Text
    - critic_score, total_sales, na_sales, jp_sales, pal_sales, other_sales: Decimal Number
@@ -35,7 +35,7 @@ Format Average Critic Score with 1 decimal place.
 3. PAGE 1 — SALES OVERVIEW
 --------------------------
 Page format: 16:9 widescreen.
-Choose a consistent report background, card background, accent colour, and readable text colour in the Power BI Format pane. Apply the colours manually in Power BI; this repository no longer includes a theme JSON file.
+Choose a consistent report background, card background, accent colour, and readable text colour in the Power BI Format pane.
 
 Header:
   Title: VIDEO GAME SALES ANALYTICS
@@ -62,11 +62,12 @@ Visuals:
      X-axis: release_year
      Y-axis: Sales Through 2018 (M)
      Filter out blank years and sort ascending.
-     The measure excludes release years after 2018 because later coverage is incomplete.
+     This measure excludes release years after 2018 because later coverage is incomplete.
 
   D. Regional sales comparison
      Compare North America Sales (M), Japan Sales (M), PAL Sales (M), and Other Region Sales (M).
-     Use a clustered column chart or a simple four-row region table. Do not place four measures into a donut legend without a Region category column.
+     Use a clustered column chart or a simple four-row region table. Do not use four separate measures as a donut legend without a Region category column.
+     Regional values are incomplete, so their combined total may be lower than Total Sales (M).
 
 Slicers:
   - genre
@@ -105,21 +106,23 @@ Slicers:
   - console
   - publisher
 
-5. CHECK THE REPORT
--------------------
-Before submitting:
-- Confirm the Total Sales (M) card is approximately 6,605.91 before slicers.
-- Confirm Game Entries is 17,570.
-- Confirm Unique Game Titles is 12,039.
-- Confirm Publisher Count is 640.
-- Confirm Sports is the leading genre (about 1,187.5M).
-- Confirm PS2 is the leading console (about 1,027.8M).
-- Confirm Electronic Arts is the leading publisher (about 1,157.3M).
-- Confirm the yearly chart stops at 2018.
-- Test every slicer and check that it filters the intended visuals.
-- Check labels, units, sorting, blank handling, and tooltips.
-- Save your completed report as a new PBIX file in the powerbi/ folder only after validating it in Power BI Desktop.
+5. VALIDATE THE REPORT
+----------------------
+Before submitting, clear all slicers and check:
+- Total Sales (M) is approximately 6,605.91.
+- Game Entries is 17,570.
+- Unique Game Titles is 12,039.
+- Publisher Count is 640.
+- Sports is the leading genre (about 1,187.5M).
+- PS2 is the leading console (about 1,027.8M).
+- Electronic Arts is the leading publisher (about 1,157.3M).
+- The yearly chart stops at 2018.
+- Every slicer filters the intended visuals.
+- Labels, units, sorting, blank handling, and tooltips are correct.
+- Regional totals are not presented as complete global sales.
+
+Save the report as a PBIX file in this folder only after validating it in Power BI Desktop. The repository does not yet contain a completed, validated PBIX report.
 
 IMPORTANT
 ---------
-The notebook, cleaned CSV, and DAX measures are the source materials for building the report. The older uploaded PBIX and theme have been removed. Build the report in Power BI Desktop, validate every visual, and only then add the new PBIX to this folder.
+The notebook, cleaned CSV, and DAX measures are the report source materials. A PBIX file must be created and checked in Power BI Desktop; editing repository documentation cannot verify Power BI visuals or slicer behaviour.
