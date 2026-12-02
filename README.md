@@ -1,142 +1,141 @@
 # 🎮 Video Game Sales Analytics
 
-**A Data Analytics Capstone Project | Python • Power BI • SQL Concepts**
+**Capstone Project | Python • Jupyter Notebook • Power BI • DAX**
 
-This project analyses historical video game sales to understand which games, genres, platforms, publishers, regions, and release years account for the highest recorded sales. Python is used for data preparation and exploratory analysis, while Power BI is the intended tool for the interactive business dashboard. SQL concepts support structured data analysis.
+An end-to-end data analytics project that explores video game sales across genres, consoles, publishers, regions, and release years. The project uses Python for data preparation and exploratory analysis, then Power BI for interactive reporting.
 
----
+> **Important:** Sales values represent estimated copies sold in **millions of units**. They are not revenue or profit.
 
-## 📌 Project Overview
+## Project at a glance
 
-The goal is to turn a large, messy video-game sales dataset into clear findings that are easy to explain and useful for understanding the gaming market.
-
-The analysis focuses on:
-- Overall recorded sales and the number of games analysed.
-- Sales performance by genre, console/platform, publisher, and game title.
-- Regional sales distribution.
-- Changes in recorded sales over release years.
-- The relationship between critic scores and recorded sales, where score data is available.
-
-> **Measurement note:** Sales values are in millions of copies, not currency or revenue.
-
-## 🎯 Project Objectives
-
-1. Inspect the raw dataset and understand its columns and data quality.
-2. Clean and prepare the data for reliable analysis.
-3. Explore sales patterns using Python and visualisations.
-4. Create business-focused measures and visuals for Power BI.
-5. Summarise the main findings and explain important data limitations.
-
-## 🧰 Tools and Technologies
-
-| Tool | Purpose |
+| Item | Details |
 |---|---|
-| Python | Data cleaning, analysis, and exploratory data analysis |
-| Jupyter Notebook | Step-by-step, reproducible analysis |
-| Pandas / NumPy | Data handling and calculations |
-| Matplotlib / Seaborn | Exploratory charts and visual analysis |
-| Power BI | Interactive dashboard and KPI reporting |
-| DAX | Measures and calculations in the Power BI model |
-| SQL concepts | Structured querying and analytical thinking |
-| GitHub | Project version control and portfolio documentation |
+| Raw source file | VGChartz 2024 video game sales dataset |
+| Raw dataset size | 64,016 rows × 14 columns |
+| Sales records used | 17,570 rows × 13 columns |
+| Main analysis tools | Python, Pandas, NumPy, Matplotlib |
+| Dashboard tool | Microsoft Power BI Desktop |
+| Dashboard calculations | DAX |
+| Main notebook | `notebooks/Video_Game_Sales_Capstone_MERGED.ipynb` |
 
-## 🔄 Project Workflow
+The notebook keeps the full catalogue available for data-quality checks and creates a sales analysis table from records with reported positive total sales. The cleaned CSV is the dashboard handoff file.
 
-1. **Load data** – import the source CSV and inspect the dataset.
-2. **Understand data** – review columns, data types, missing values, and duplicates.
-3. **Clean data** – prepare usable records and retain the fields needed for analysis.
-4. **Explore data** – compare sales by year, region, genre, platform, publisher, and title.
-5. **Create measures** – define reusable calculations for Power BI.
-6. **Build dashboard** – present KPIs, rankings, comparisons, and trends in Power BI.
-7. **Communicate insights** – explain what the results show and where the data has limitations.
+## Project objectives
 
-## 📊 Dataset and Analysis Scope
+1. Understand the structure and quality of the VGChartz dataset.
+2. Check missing values, duplicate records, data types, and inconsistent publisher names.
+3. Prepare a consistent dataset for sales analysis.
+4. Compare sales by genre, console, publisher, game title, region, and release year.
+5. Build an interactive Power BI report with KPI cards, charts, and slicers.
+6. Explain the findings and the limitations of the source data clearly.
 
-The project dashboard was prepared from a VGChartz 2024 video-game sales dataset.
-
-The saved analysis outputs report:
-- **64,016** rows in the original dataset.
-- **17,570** rows retained for analysis after filtering to records with positive recorded total sales.
-- **12,039** unique game titles.
-- **39** platforms represented.
-
-These figures describe the analysed subset and should not be interpreted as a complete census of every game released.
-
-## 🔎 Key Findings
-
-The saved analysis reports the following results for the retained records:
-
-| Area | Finding |
-|---|---:|
-| Total recorded sales | 6,605.91 million copies |
-| Leading genre | Sports — 1,187.51 million |
-| Leading platform | PS2 — 1,027.76 million |
-| Leading publisher | Electronic Arts — 1,157.30 million |
-| Top-selling game | Grand Theft Auto V — 64.29 million combined |
-| Peak year among years treated as complete | 2008 — about 538 million copies |
-
-### Regional distribution
-
-- North America: **50.7%**
-- PAL: **29.0%**
-- Japan: **10.4%**
-
-The percentages are based on recorded regional sales in the analysed data.
-
-### Critic scores and sales
-
-Critic scores were available for **3,978** of the **17,570** analysed rows (about **22.6%**). The reported Pearson correlation was **0.29**, indicating a weak positive association. This does not establish that critic scores cause higher sales.
-
-## ⚠️ Important Data Limitations
-
-- The results describe records with positive recorded total sales, not every game in the original dataset.
-- The analysis treats **2018** as the last complete year because coverage for 2019–2020 is very small. The later decline should not be described as proof of an industry-wide collapse.
-- Sales are units sold in millions, not revenue, profit, or money.
-- Critic-score coverage is limited, so score-related findings apply only to the rows with available scores.
-- Correlation describes association; it does not prove cause and effect.
-
-## 📁 Suggested Repository Organisation
-
-For a clean and easy-to-navigate GitHub portfolio, organise the project files like this (keep the actual filenames you uploaded):
+## Repository structure
 
 ```text
 Video-Game-Sales-Analytics/
 │
 ├── README.md
+├── requirements.txt
 │
 ├── data/
-│   └── VideoGames_Cleaned.csv
+│   ├── cleaned_video_game_sales.csv
+│   └── raw/
+│       └── vgchartz-2024.csv
 │
 ├── notebooks/
-│   └── Video_Game_Sales_Capstone_Notebook_FIXED(2).ipynb
+│   └── Video_Game_Sales_Capstone_MERGED.ipynb
 │
 ├── powerbi/
-│   ├── Build_Guide.txt
+│   ├── Video Game Sales Analysis - By Ganesh Singh.pbix
+│   ├── Build_Guide.md
 │   ├── Measures.dax
-│   └── Video_Game_Dark_Blue_Theme.json
+│   └── VideoGame_Dark_Blue_Theme.json
 │
-└── images/
-    └── dashboard-screenshot.png
+└── docs/
+    └── DATA_DICTIONARY.md
 ```
 
-This is the recommended layout. If your uploaded filenames differ, retain your real filenames and update the paths in this section to match.
+## Tools and technologies
 
-## 🚀 How to Explore the Project
+- **Python:** analysis and data preparation.
+- **Pandas:** reading, cleaning, grouping, and summarising tabular data.
+- **NumPy:** numerical operations.
+- **Matplotlib:** charts in the notebook.
+- **Jupyter Notebook:** step-by-step project workflow, including WHY, CODE MEANING, and a simple explanation to present.
+- **Power BI Desktop:** dashboard pages, KPI cards, charts, and slicers.
+- **DAX:** reusable measures for sales and regional comparisons.
+- **GitHub:** project storage, version history, and documentation.
 
-1. Start with the notebook in the `notebooks/` folder to understand the data preparation and analysis.
-2. Review the cleaned CSV in the `data/` folder.
-3. Open the Power BI build guide and DAX measures in the `powerbi/` folder.
-4. Apply the supplied theme in Power BI if you want to use the project's dark-blue styling.
-5. Open the Power BI report in Power BI Desktop once the report file has been added to the repository.
+## Analysis workflow
 
-**Note:** A Power BI `.pbix` report is a separate deliverable. The notebook, CSV, DAX measures, and theme file do not themselves contain a ready-to-open PBIX report.
+1. Load the raw CSV and inspect its dimensions, columns, and data types.
+2. Review missing values and exact duplicate rows.
+3. Standardise publisher names and validate the required fields.
+4. Keep records with reported total sales and exclude zero-sales records from the sales analysis table.
+5. Save the cleaned analysis dataset as `data/cleaned_video_game_sales.csv`.
+6. Explore genre, console, publisher, title, release-year, regional, and critic-score patterns.
+7. Load the cleaned CSV into Power BI and create the dashboard measures and visuals.
 
-## 👨‍💻 Project Author
+## Key findings from the notebook
 
-**Ganesh Singh**
+The saved notebook outputs report the following results for the sales analysis table:
 
+| Metric | Result |
+|---|---:|
+| Total recorded sales | 6,605.91 million copies |
+| Game-platform records analysed | 17,570 |
+| Unique game titles | 12,039 |
+| Publishers | 640 |
+| Top genre | Sports — 1,187.5 million copies |
+| Top console | PS2 — 1,027.8 million copies |
+| Top publisher | Electronic Arts — 1,157.3 million copies |
+| Top-selling title (combined across platforms) | Grand Theft Auto V — 64.3 million copies |
+| Highest sales year through 2018 | 2008 — 538.1 million copies |
+
+Critic scores were available for 3,978 sales records. The notebook reports a Pearson correlation of **0.29**, which is a positive association but does not prove that critic scores cause higher sales.
+
+## Power BI dashboard
+
+The Power BI build guide and DAX measures are in the `powerbi/` folder.
+
+Suggested report content:
+
+- KPI cards for total sales, game entries, unique titles, and publishers.
+- Sales by genre.
+- Top 10 consoles.
+- Top 10 publishers.
+- Sales by release year, with the trend limited to 2018.
+- Regional sales comparison (North America, Japan, PAL, and Other).
+- Top-selling game titles.
+- Slicers for genre, console, and release year.
+
+The supplied PBIX is included as a project file. Please open it in Power BI Desktop and refresh/check the visuals on your computer before treating it as a verified final report; this repository update does not certify that the PBIX has been tested in Desktop.
+
+## Run the Python notebook
+
+1. Install Python 3 and Jupyter Notebook or use VS Code with the Jupyter extension.
+2. Install the packages listed in `requirements.txt`.
+3. Keep the raw CSV in `data/raw/` and the notebook in `notebooks/`.
+4. Open the notebook and follow its sections from top to bottom.
+5. The notebook's original saved output refers to a local Windows path. If you run it on another computer, update the input/output folder setting near the beginning of the notebook to your local project folders.
+6. Use `data/cleaned_video_game_sales.csv` as the Power BI data source.
+
+## Data limitations
+
+- VGChartz figures are estimates and should not be described as audited official sales.
+- Many games in the raw catalogue have no reported total sales. The sales analysis therefore covers only records with positive reported total sales.
+- Missing critic scores and regional values should remain blank when unknown; blank does not mean zero.
+- Later release years have incomplete sales coverage. The notebook limits the yearly peak comparison to 2018.
+- Correlation is not causation.
+- Sales are copies sold in millions, not money, revenue, or profit.
+
+## Dataset source
+
+The project proposal identifies the Kaggle dataset as the VGChartz 2024 Video Game Sales dataset:
+
+[Kaggle — Video Game Sales 2024](https://www.kaggle.com/datasets/asaniczka/video-game-sales-2024)
+
+## Author
+
+**Ganesh Singh**  
 Video Game Sales Analytics — Capstone Project
-
----
-
-*This README documents the analysis outputs and project materials. Update the repository structure and dashboard screenshot paths if your final uploaded filenames or folders are different.*
