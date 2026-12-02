@@ -35,10 +35,7 @@ Format Average Critic Score with 1 decimal place.
 3. PAGE 1 — SALES OVERVIEW
 --------------------------
 Page format: 16:9 widescreen.
-Background: #0F172A
-Visual/card background: #1E293B
-Accent blue: #2A9DF4
-Main text: #F8FAFC
+Choose a consistent report background, card background, accent colour, and readable text colour in the Power BI Format pane. Apply the colours manually in Power BI; this repository no longer includes a theme JSON file.
 
 Header:
   Title: VIDEO GAME SALES ANALYTICS
@@ -121,8 +118,8 @@ Before submitting:
 - Confirm the yearly chart stops at 2018.
 - Test every slicer and check that it filters the intended visuals.
 - Check labels, units, sorting, blank handling, and tooltips.
-- Save your final report as a new PBIX file after validating it in Power BI Desktop.
+- Save your completed report as a new PBIX file in the powerbi/ folder only after validating it in Power BI Desktop.
 
 IMPORTANT
 ---------
-The notebook, CSV, DAX measures, and theme support the report build. They do not prove that every visual in the PBIX is correct. Validate the report in Power BI Desktop before presenting it.
+The notebook, cleaned CSV, and DAX measures are the source materials for building the report. The older uploaded PBIX and theme have been removed. Build the report in Power BI Desktop, validate every visual, and only then add the new PBIX to this folder.
